@@ -1,66 +1,73 @@
-# Supply Chain Risk and Disruption Intelligence Dashboard
+# Supply Chain Risk and Disruption Intelligence System
 
-Hi, I am Prerna.  
-This project started with a simple question.
+Hi, I am Prerna. This is a small vlog style write up of what I built and why I built it.
 
-What actually causes supply chain disruptions before they become visible?
+## What I was curious about
+I kept asking myself one question.
 
-Is it delays  
-Is it unreliable suppliers  
-Is it geography  
-Or is it a combination of small operational risks building over time?
+If supply chain disruptions are so expensive, why do we usually notice them only after they happen
 
-Instead of treating the dataset as just logistics numbers, I approached it like a real supply chain control problem.
+So I tried to build something that feels closer to how an operations team would monitor risk day to day.
 
-## What I Built
-I developed an interactive Supply Chain Risk and Disruption Intelligence Dashboard using Power BI, supported by engineered risk metrics created from raw logistics data.
+## What I built
+A Power BI control style dashboard that tracks disruption risk across suppliers and countries using engineered risk metrics.
 
-Live Dashboard:  
+Live dashboard link  
 https://app.powerbi.com/view?r=eyJrIjoiMGNhM2Q1N2MtNTdhMC00OTkxLWIzZjktYjc3MjRhM2FjOTA5IiwidCI6Ijk2NDY0YThhLWY4ZWQtNDBiMS05OWUyLTVmNmI1MGEyMDI1MCIsImMiOjN9
 
-## My Thought Process
-I kept asking:
-How would a real operations or supply chain analyst monitor disruption risk daily?
+## The dataset in one line
+113k plus logistics records with supplier reliability, lead time, demand, inventory, delay probability, and disruption likelihood.
 
-Not through static charts, but through interactive intelligence dashboards that highlight risk zones, supplier exposure, and delay patterns.
+## My thinking process
+I did not want a dashboard that only shows costs and delays.
 
-So I designed the dashboard like a decision support system rather than just a visualization report.
+I wanted it to answer questions like  
+Which suppliers are drifting into high risk  
+Which regions concentrate disruption exposure  
+What happens when demand pressure meets low inventory  
+Where do supplier risk and delay probability overlap
 
-## Risk Language Used
-To make the analysis meaningful and understandable, I engineered custom metrics:
+## The risk language I used
+I used simple risk terms on purpose so it stays understandable.
 
-Global Disruption Risk Score  
-Represents the overall likelihood of disruption across the supply network.
+### Overall Supply Chain Risk Score
+This is a normalized score from 0 to 1.  
+Closer to 1 means higher disruption risk in the network.
 
-Supplier Risk Score  
-Captures supplier reliability, lead time behavior, and delay probability.
+### Supplier Risk Score
+Higher means the supplier is more likely to cause disruption due to reliability, delay probability, and lead time patterns.
 
-Inventory Vulnerability Score  
-Shows pressure between historical demand and available inventory levels.
+### Inventory Vulnerability Score
+Higher means demand pressure is high compared to available inventory, so stockout risk rises.
 
-Normalized Risk Score  
-A scaled executive level indicator between 0 and 1 for quick monitoring.
+### Global Disruption Risk Index
+A composite signal that combines operational factors into one disruption indicator.
 
-## What the Dashboard Signifies
-The dashboard reveals that disruption risk is not random.  
-It clusters in regions where supplier risk and delay probability intersect.
+## What the dashboard shows
+KPI cards to summarize risk fast  
+Risk distribution across low, moderate, and high risk  
+A supplier risk versus delay probability quadrant that highlights critical disruption zones  
+A world map view to see country level risk exposure  
+Slicers for risk category, supplier country, and delay probability thresholds
 
-Geographical dependency also plays a major role in amplifying supply chain vulnerability.
+## One insight that stood out
+Risk was not random.
 
-## Tools and Technologies
-Python for data cleaning and feature engineering  
-Power BI Web for dashboard design, KPIs, slicers, and interactive analytics  
-Large scale logistics dataset with 113k plus records
+When delay probability and supplier risk moved together, it created dense disruption clusters, especially when the supply base depended heavily on certain regions.
 
-## Key Insight
-Even moderate supplier risk combined with high delay probability creates critical disruption zones.  
-This highlights how operational risk accumulates gradually rather than appearing suddenly.
+## Tools I used
+Python for feature engineering and risk metric creation  
+Power BI Web for modeling, slicers, KPIs, and interactive visuals
 
-## Why This Project Matters
-This project reflects practical skills in:
-Supply Chain Analytics  
-Business Intelligence  
-Risk Modeling  
-Data Driven Decision Support  
+## How to use this project
+Open the Power BI link and try this flow.
 
-More importantly, it demonstrates the ability to translate raw operational data into an interpretable and interactive intelligence system.
+1. Filter High Risk in the risk category slicer  
+2. Choose one supplier country  
+3. Move the delay probability slider to focus on high delay zones  
+4. Watch how the scatter quadrant and map change together
+
+This project is meant to show that I can take raw operational data, engineer meaningful metrics, and build an interactive decision support dashboard that is easy to interpret.
+
+Thanks for reading.
+
